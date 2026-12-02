@@ -1,0 +1,8 @@
+foundry-local-sdk==2.5.0
+imageio-ffmpeg==0.8.2
+opencc-python-reimplemented==0.1.7
+yt-dlp>=2026.11.23
+requests>=2.31
+
+# Optional Qwen backend: Node.js 22+ and SpeakMore's Qwen3-ASR 0.6B GGUF +
+# transcribe-cpp runtime. No pip packages; see SKILL.md.

@@ -1,0 +1,102 @@
+# Agent 基建共创小组分享 · 三件套
+
+三个可复现、可实操的 Agent 基建 Skill：**自进化手写电子化**、**个人记忆整理协议**、**B 站视频转文字**。仓库包含 Skill 源码、Demo 视频、示例数据、复现步骤与配置/权限说明。
+
+> 分享链接（上传后生效）：https://github.com/cyk1231/agent-infra-share
+
+## Demo 视频
+
+[`demos/handwriting-digitizer-demo.mp4`](demos/handwriting-digitizer-demo.mp4) — 1920×1080，3 分 30 秒，中文旁白。
+
+| 时间 | 内容 |
+|---|---|
+| 0:00–0:19 | 两份手写 85 页 → 可校对 Markdown |
+| 0:19–0:57 | 六段流水线：渲染 → 双引擎 → 对账 → 校对 → 画像 → 校准 |
+| 0:57–1:20 | 真实终端：本地 Qwen3-VL 识别一页 |
+| 1:20–1:47 | 双引擎对账：原件 vs 带【待确认】标记的稿件 |
+| 1:47–2:19 | 真实终端：`review` 回流、快照与画像重建 |
+| 2:19–2:56 | 校准表：46 项、分类错误分布、可回归 |
+| 2:56–3:30 | 规模数字与技能交付 |
+
+## 三件套一览
+
+| Skill | 解决什么问题 | 可实操入口 | 依赖 / 权限 |
+|---|---|---|---|
+| `handwriting-digitizer` | 扫描/平板手写 PDF → 双档 Markdown；校对的错误沉淀为画像与规则，逐页变准 | 用你自己的手写 PDF 跑 `ingest → batch → review`；校准表可当回归测试 | Python + LM Studio 视觉模型；GLM key 可选；本机文件读写 |
+| `personal-memory-protocol` | 把散落的 Markdown 笔记整理成可交接的个人记忆库（四类：事件/观点/知识/记录） | 用 `demos/memory-sample-vault` 直接试跑 | 任意能读写文件的 Agent；无网络；Obsidian 可选 |
+| `bilibili-video-notes` | B 站视频 → 字幕优先 / 本地 ASR 转录 → 结构化中文笔记 | 给一个公开 BVID 即可跑通 | Python 3.12 + yt-dlp + 本地 ASR 模型；登录视频才需 Cookie |
+
+## 快速开始
+
+### 0. 安装 Skill
+
+把 `skills/` 下的目录复制到用户技能目录（Qoder Desktop：`%USERPROFILE%\.qoder-cn\skills\`），或使用 `dist/` 下的 zip 包安装；重启会话或 `/skills reload` 后可用 `/handwriting-digitizer`、`/personal-memory-protocol`、`/bilibili-video-notes` 调用。
+
+### 1. 自进化手写电子化（约 15 分钟跑通一页）
+
+```bash
+python skills/handwriting-digitizer/scripts/init_workspace.py ~/notes-ws
+cd ~/notes-ws
+uv venv .venv && uv pip install -p .venv/Scripts/python.exe -r requirements.txt
+
+# 启动 LM Studio，加载 qwen3-vl-8b-instruct，并把图片上限设为 4096（见 docs/usage-and-permissions.md）
+python -m pipeline.ingest inbox/your-notes.pdf
+python -m pipeline.batch            # 本地识别 +（可选）GLM 对账 + 图区 + 校对稿
+python -m pipeline.assemble "<source stem>"
+```
+
+- 校对 `work/drafts/<页>.md` 里带 `【待确认：本地 X / GLM Y】` 的行，删掉标记后运行 `python -m pipeline.review <draft>`，画像与规则会自动更新。
+- 校准：`python -m pipeline.calib_sheet` 生成表 → 打印/平板填写 → `python -m pipeline.calib_eval` 评分。同一张表可反复做回归。
+- 详细步骤与验收数字：`demos/handwriting-demo.md`、`docs/reproducibility.md`。
+
+### 2. 个人记忆整理协议（5 分钟体验）
+
+```bash
+cp -r demos/memory-sample-vault ~/memory-demo
+cd ~/memory-demo
+```
+
+对 Agent 说「整理一下」，或把 `skills/personal-memory-protocol/assets/portable-prompt.md` 交给任意支持文件读写的大模型。预期：`00-收件箱` 的三篇假笔记被分到事件/观点/知识目录，并补齐 frontmatter、话题与索引；详细预期见 `demos/memory-demo.md`。
+
+### 3. B 站视频转文字（以公开视频为例）
+
+```bash
+python -m venv asr-env && . asr-env/bin/activate   # Windows: asr-env\Scripts\activate
+pip install -r skills/bilibili-video-notes/requirements.txt
+
+python skills/bilibili-video-notes/scripts/bili_meta.py <BVID> --out work/<BVID> --download-subs
+python skills/bilibili-video-notes/scripts/prepare_audio.py <BVID> --out work/<BVID>/audio
+node skills/bilibili-video-notes/scripts/transcribe_qwen.mjs work/<BVID>/audio/<BVID>.wav --out work/<BVID>/txt/<BVID>
+```
+
+字幕优先；无字幕才下载音频走本地 ASR。登录可见视频需自备 Netscape Cookie 文件，仓库不包含任何 Cookie 或账号数据。详见 `demos/bilibili-demo.md`。
+
+## 可复现性（验收数字）
+
+- 手写 Demo：85 页（55 扫描 + 30 平板矢量）、47 页图区、89 处待确认标记
+- 第 1 页初稿 vs 人工校对：CER 3.68%；样品编号后处理前后 0/7 → 7/7
+- 校准表：46 项；原始全对 28 / 失败 10，加后处理 33 / 6；自由连笔段落 CER 1.9%
+- 完整复现路径：`docs/reproducibility.md`
+
+## 权限与配置
+
+- 手写：需要本机文件读写；LM Studio 服务（默认 `localhost:1234`）；GLM key 只存本地 `.env`，仓库不包含密钥。模型与显存建议见 `docs/usage-and-permissions.md`。
+- 记忆：只读写目标 Markdown 文件夹；协议只移动、不删除；不需要联网。
+- B 站：需要访问 B 站；本地 ASR 模型需自备（Qwen3-ASR GGUF 或 Foundry Local Whisper）；Cookie 仅在你为登录视频显式传入时使用。
+
+## 隐私与合规
+
+Demo 视频与技能均已做过隐私扫描：第三方姓名、实验室房号、个人缩写、机器路径与账号信息已移除或打码；仓库不包含 API key、Cookie、Token、`.env`。Demo 视频保留作者本人的手写与实验记录片段，已获作者同意用于本次分享。详见 `docs/privacy-scan.md`。
+
+## 目录结构
+
+```
+skills/               三个 Skill 源码
+demos/                Demo 视频、示例记忆库、演示步骤
+docs/                 复现、配置/权限、隐私扫描报告
+dist/                 三个 Skill 的 zip 安装包
+```
+
+## License
+
+MIT（见 `LICENSE`）。各 Skill 参考的第三方模型/工具遵循其各自许可证。
