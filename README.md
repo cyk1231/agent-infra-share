@@ -2,7 +2,8 @@
 
 三个可复现、可实操的 Agent 基建 Skill：**自进化手写电子化**、**个人记忆整理协议**、**B 站视频转文字**。仓库包含 Skill 源码、Demo 视频、示例数据、复现步骤与配置/权限说明。
 
-> 分享链接（上传后生效）：https://github.com/cyk1231/agent-infra-share
+> 分享链接：https://github.com/cyk1231/agent-infra-share
+> 一页版分享说明：`docs/share-handout.md`（适合发群/现场对照）
 
 ## Demo 视频
 
