@@ -5,6 +5,19 @@
 > 分享链接：https://github.com/cyk1231/agent-infra-share
 > 一页版分享说明：`docs/share-handout.md`（适合发群/现场对照）
 
+## 一条主线
+
+手写内容和视频内容不是两件事：它们先各自变成「可核对的一手 Markdown」，再统一进入个人记忆库归档。
+
+```
+手写 PDF ──> handwriting-digitizer ──┐
+                                     ├──> 带来源锚点的 Markdown ──> personal-memory-protocol ──> 结构化知识库
+B 站视频 ──> bilibili-video-notes ───┘                                   ↑
+                          └────────── 校对 / 校准反馈 ───────────────────┘
+```
+
+一键串联入口：`integrations/kb-intake/intake.py`（手写 PDF 与视频转写 → 知识库收件箱）。架构、数据契约与边界见 [`docs/one-pipeline.md`](docs/one-pipeline.md)。
+
 ## Demo 视频
 
 [`demos/handwriting-digitizer-demo.mp4`](demos/handwriting-digitizer-demo.mp4) — 1920×1080，3 分 30 秒，中文旁白。
@@ -59,7 +72,19 @@ cd ~/memory-demo
 
 对 Agent 说「整理一下」，或把 `skills/personal-memory-protocol/assets/portable-prompt.md` 交给任意支持文件读写的大模型。预期：`00-收件箱` 的三篇假笔记被分到事件/观点/知识目录，并补齐 frontmatter、话题与索引；详细预期见 `demos/memory-demo.md`。
 
-### 3. B 站视频转文字（以公开视频为例）
+### 3. 一键串联（手写 + 视频 → 知识库）
+
+```bash
+python integrations/kb-intake/intake.py \
+  --vault ~/my-vault \
+  --hd-workspace ~/notes-ws \
+  --pdf ~/inbox/实验记录.pdf --pages 1-3 \
+  --bvid BV1xxxxxxxxx
+```
+
+写入知识库 `00-收件箱/` 后，对 Agent 说「整理一下」即可完成判类、话题与索引。
+
+### 4. B 站视频转文字（以公开视频为例）
 
 ```bash
 python -m venv asr-env && . asr-env/bin/activate   # Windows: asr-env\Scripts\activate
@@ -94,7 +119,8 @@ Demo 视频与技能均已做过隐私扫描：第三方姓名、实验室房号
 ```
 skills/               三个 Skill 源码
 demos/                Demo 视频、示例记忆库、演示步骤
-docs/                 复现、配置/权限、隐私扫描报告
+docs/                 一条主线、复现、配置/权限、隐私扫描报告
+integrations/         kb-intake：手写 + 视频 → 知识库收件箱的一键入口
 dist/                 三个 Skill 的 zip 安装包
 ```
 
