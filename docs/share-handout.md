@@ -3,6 +3,18 @@
 > 面向 Agent 基建共创小组。目标：三件都能看懂、至少一件能当场跑。
 > 仓库：https://github.com/cyk1231/agent-infra-share
 
+## 一条主线
+
+手写 PDF 和 B 站视频先各自变成「可核对的一手 Markdown」，再统一交给个人记忆协议归档，形成结构化知识库；手写校对与校准再反哺识别。
+
+```bash
+# 一键：手写 PDF + 视频 → 知识库收件箱
+python integrations/kb-intake/intake.py --vault ~/my-vault \
+  --hd-workspace ~/notes-ws --pdf ~/inbox/实验记录.pdf --pages 1-3 --bvid BV1xxxxxxxxx
+```
+
+架构与数据契约：`docs/one-pipeline.md`。
+
 ## 三件套
 
 | # | Skill | 一句话 | 现场能做什么 |
