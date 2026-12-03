@@ -1,6 +1,6 @@
 # Agent 基建共创小组分享 · 三件套
 
-三个可复现、可实操的 Agent 基建 Skill：**自进化手写电子化**、**个人记忆整理协议**、**B 站视频转文字**。仓库包含 Skill 源码、Demo 视频、示例数据、复现步骤与配置/权限说明。
+三个可复现、可实操的 Agent 基建 Skill：**自进化手写电子化**、**个人记忆整理协议**、**B 站视频转文字**，外加一个**远程开机与网络保活**底座。仓库包含源码、Demo 视频、示例数据、复现步骤与配置/权限说明。
 
 > 分享链接：https://github.com/cyk1231/agent-infra-share
 > 一页版分享说明：`docs/share-handout.md`（适合发群/现场对照）
@@ -84,7 +84,16 @@ python integrations/kb-intake/intake.py \
 
 写入知识库 `00-收件箱/` 后，对 Agent 说「整理一下」即可完成判类、话题与索引。
 
-### 4. B 站视频转文字（以公开视频为例）
+### 4. 基建底座：远程开机与网络保活
+
+人在外面，经 Tailscale 到达常开中继（路由器/小盒子），中继在本地 LAN 发 WoL 魔术包唤醒台式机；中继同时负责网络掉线后的重新认证与保活。
+
+- 公开路线：官方 OpenWrt + Tailscale + Dropbear + `etherwake` + `wake-pc.sh`
+- 替代路线：树莓派/迷你主机/旧手机做独立中继，逻辑相同
+- 目录：[`integrations/remote-boot/`](integrations/remote-boot/README.md)；刷机 runbook 与通用保活指南在 `docs/` 下
+- 不在仓库中的内容：厂商调试入口、学校专用认证二进制、真实 MAC/IP/Tailscale 地址、固件二进制、任何账号密码
+
+### 5. B 站视频转文字（以公开视频为例）
 
 ```bash
 python -m venv asr-env && . asr-env/bin/activate   # Windows: asr-env\Scripts\activate
@@ -120,7 +129,7 @@ Demo 视频与技能均已做过隐私扫描：第三方姓名、实验室房号
 skills/               三个 Skill 源码
 demos/                Demo 视频、示例记忆库、演示步骤
 docs/                 一条主线、复现、配置/权限、隐私扫描报告
-integrations/         kb-intake：手写 + 视频 → 知识库收件箱的一键入口
+integrations/         kb-intake（一键入库）与 remote-boot（远程开机/保活）
 dist/                 三个 Skill 的 zip 安装包
 ```
 
