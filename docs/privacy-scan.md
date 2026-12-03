@@ -23,6 +23,7 @@
 | handwriting Demo 视频 m00 | 画面与文字面板出现第三方姓名、实验室房号、个人缩写 | 图片区域高斯模糊；文字面板换为「实验楼 101 / USER」；稿件文件名改为 `lab-record_demo` |
 | bilibili-video-notes 文档 | `C:\Users\Admin`、`D:\speakmore…`、机器实测耗时、特定频道名 | 改为 `%USERPROFILE%`、`<SpeakMore install dir>`、通用耗时表述；移除频道名 |
 | personal-memory-protocol | 无个人数据（仅通用模板与示例） | 无需处理 |
+| remote-boot 原始材料 | 真实 MAC/IP/Tailscale 地址、主机名、地理位置、校园网名称、学校专用认证二进制、厂商调试入口步骤、固件二进制 | 只保留官方 OpenWrt 路线与通用 WoL/保活文档；上述内容全部不收录；参数改为占位符；固件由官方 manifest 下载 |
 | 全仓库 | 未发现 API key、Cookie、Token、`.env` | 无 |
 
 ## 保留项（已确认）
