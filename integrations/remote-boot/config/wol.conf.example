@@ -1,0 +1,4 @@
+# Copy to /etc/wol.conf on the router/relay (root-only, chmod 600).
+# Replace with the TARGET PC's wired NIC MAC and the LAN bridge interface.
+TARGET_MAC="AA:BB:CC:DD:EE:FF"
+WOL_IFACE="br-lan"
