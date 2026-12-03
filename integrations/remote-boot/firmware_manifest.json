@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-10-28",
+  "device": "H3C TX1801 Plus",
+  "board_name": "h3c,tx1801-plus",
+  "target": "ramips/mt7621",
+  "release": "25.12.6",
+  "release_date": "2026-10-18",
+  "source": "https://downloads.openwrt.org/releases/25.12.6/targets/ramips/mt7621/",
+  "note": "This is a pinned, publicly verified release, not an automatic latest-version selector. Confirm the physical device before flashing.",
+  "images": [
+    {
+      "file": "openwrt-25.12.6-ramips-mt7621-h3c_tx1801-plus-initramfs-kernel.bin",
+      "sha256": "66c2bee24fbd97c2417ed41ea8ce0c849e4b8ecad3d6f5764524f1a1d4bbbc2f",
+      "purpose": "Temporary RAM boot via serial/TFTP"
+    },
+    {
+      "file": "openwrt-25.12.6-ramips-mt7621-h3c_tx1801-plus-squashfs-sysupgrade.bin",
+      "sha256": "74aedebb9e852101b49d0e5dbef3a2f92e7e8eede721331d8f28a30e9c61a7ac",
+      "purpose": "Persistent installation using sysupgrade after backup"
+    }
+  ]
+}
