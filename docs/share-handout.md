@@ -15,6 +15,10 @@ python integrations/kb-intake/intake.py --vault ~/my-vault \
 
 架构与数据契约：`docs/one-pipeline.md`。
 
+## 基建底座：远程开机与网络保活
+
+常开中继（路由器/小盒子）+ Tailscale + WoL：人在外面唤醒台式机，继续跑上面的流水线；中继负责网络重连与保活。公开路线只用官方 OpenWrt 与通用脚本，学校专用认证二进制与真实网络参数不入库：`integrations/remote-boot/`。
+
 ## 三件套
 
 | # | Skill | 一句话 | 现场能做什么 |
